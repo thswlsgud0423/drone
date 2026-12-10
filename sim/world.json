@@ -1,0 +1,25 @@
+{
+  "_comment": "One description of the flying field, used twice: sim/make_world.py turns it into a Gazebo world (real collisions), and the browser flight deck draws the same objects. Coordinates are Gazebo ENU: x = east, y = north, z = up, metres. size: box = [x, y, z]; cylinder = [radius, height]; tree = [radius, height].",
+  "name": "flightfield",
+  "_wind": "Mean wind, blowing FROM from_deg (0 = from north, 90 = from east). Gusts and slow direction swings are added on top. Override the speed at start: WIND=6 bash scripts/start.sh (0 = calm).",
+  "wind": { "speed": 3.0, "from_deg": 240, "gust": 0.35 },
+  "objects": [
+    { "type": "pad",      "pos": [0, 0, 0],      "size": [3, 3, 0.02],  "color": "#3b3f46" },
+    { "type": "windsock", "pos": [-7, -3, 0],    "size": [0.05, 5],     "color": "#d8dade", "name": "windsock" },
+    { "type": "box",      "pos": [14, 12, 0],    "size": [8, 6, 9],     "color": "#c9b79c", "name": "hangar" },
+    { "type": "box",      "pos": [-18, 20, 0],   "size": [6, 6, 14],    "color": "#9aa7b4", "name": "tower" },
+    { "type": "box",      "pos": [-10, -14, 0],  "size": [10, 4, 4],    "color": "#b56a50", "name": "shed" },
+    { "type": "box",      "pos": [22, -8, 0],    "size": [3, 3, 3],     "color": "#d9a441", "name": "crate stack" },
+    { "type": "cylinder", "pos": [0, 30, 0],     "size": [1.2, 18],     "color": "#d0d4da", "name": "mast" },
+    { "type": "gate",     "pos": [0, 15, 0],     "size": [4, 0.3, 4],   "color": "#ff5a36", "name": "gate A" },
+    { "type": "gate",     "pos": [-12, 6, 0],    "size": [4, 0.3, 4],   "color": "#ff5a36", "name": "gate B", "yaw": 90 },
+    { "type": "tree",     "pos": [8, -18, 0],    "size": [2.2, 9] },
+    { "type": "tree",     "pos": [12, -22, 0],   "size": [2.6, 11] },
+    { "type": "tree",     "pos": [5, -25, 0],    "size": [2.0, 8] },
+    { "type": "tree",     "pos": [-25, -5, 0],   "size": [2.8, 12] },
+    { "type": "tree",     "pos": [-28, 3, 0],    "size": [2.2, 9] },
+    { "type": "tree",     "pos": [28, 18, 0],    "size": [2.4, 10] },
+    { "type": "tree",     "pos": [30, 26, 0],    "size": [2.0, 8] },
+    { "type": "tree",     "pos": [-6, 34, 0],    "size": [2.6, 11] }
+  ]
+}

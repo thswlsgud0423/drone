@@ -1,0 +1,7 @@
+# Python packages for the teleop page and the RL code (versions checked on PyPI 2026-12-09).
+# torch is installed separately as the CPU-only build (see scripts/04_install_python.sh).
+mavsdk-grpc==4.4.0        # MAVSDK-Python, classic System() API (bundles mavsdk_server)
+aiohttp>=3.14,<4          # keyboard/gamepad web page
+numpy>=1.26
+gymnasium>=1.2,<2
+stable-baselines3>=2.7,<3

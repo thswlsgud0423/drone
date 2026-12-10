@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PX4 비행장 · 조종 연습</title>
+<link rel="stylesheet" href="/static/deck.css">
+<script type="importmap">
+{ "imports": { "three": "/static/vendor/three.module.min.js", "three/addons/": "/static/vendor/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud-top">
+  <span id="conn" class="pill bad">서버 연결 중</span>
+  <span id="t-mode" class="pill">-</span>
+  <span id="t-armed" class="pill">시동 OFF</span>
+  <span id="input" class="pill">입력: 키보드</span>
+  <span id="viewname" class="pill accent">조종사 시점</span>
+  <span id="wind" class="pill">바람 -</span>
+</div>
+
+<div id="hud-left">
+  <div class="big"><b id="t-alt">0.0</b><span>고도 m</span></div>
+  <div class="big"><b id="t-speed">0.0</b><span>수평 속도 m/s</span></div>
+  <div class="big"><b id="t-vz">0.0</b><span>상승 속도 m/s</span></div>
+  <div class="big"><b id="t-dist">0</b><span>이륙장 거리 m</span></div>
+  <div class="big small"><b id="t-batt">-</b><span>배터리 %</span></div>
+</div>
+
+<div id="osd"><div id="osd-tl"></div><div id="osd-tr"></div><div id="osd-c"></div><div id="osd-bl"></div><div id="osd-bc"></div><div id="osd-br"></div></div>
+
+<div id="hud-right">
+  <button data-cmd="takeoff">이륙 <kbd>T</kbd></button>
+  <button data-cmd="land">착륙 <kbd>L</kbd></button>
+  <button data-cmd="rtl">귀환 <kbd>R</kbd></button>
+  <hr>
+  <button data-cmd="position" title="손 떼면 그 자리에 멈춤 (GPS)">1단계 위치 유지 <kbd>P</kbd></button>
+  <button data-cmd="altitude" title="높이만 유지, 바람에 밀림">2단계 고도 유지 <kbd>O</kbd></button>
+  <button data-cmd="stabilized" title="수평만 잡아 줌, 스로틀 직접 (실제 조종기 감각)">3단계 자세 안정 <kbd>U</kbd></button>
+  <button data-cmd="acro" title="스틱 = 회전 속도, 수평 복원 없음 (FPV 레이싱)">4단계 곡예 Acro <kbd>Y</kbd></button>
+  <hr>
+  <button data-cmd="arm" title="지상에서 시동만 (자세 안정/곡예에서 직접 이륙할 때)">시동 걸기</button>
+  <button data-cmd="disarm">시동 끄기</button>
+  <button data-cmd="kill" class="danger">긴급 정지</button>
+  <hr>
+  <button data-view="pilot">조종사 <kbd>1</kbd></button>
+  <button data-view="chase">추적 <kbd>2</kbd></button>
+  <button data-view="fpv">드론 카메라 <kbd>3</kbd></button>
+  <button data-view="orbit">자유 <kbd>4</kbd></button>
+  <button id="btn-gimbal">짐벌 ↔ FPV <kbd>G</kbd></button>
+  <button id="btn-pip">작은 카메라 창 <kbd>V</kbd></button>
+  <button id="btn-sound">소리 <kbd>N</kbd></button>
+  <button id="btn-quality">그래픽 품질 <kbd>Q</kbd></button>
+  <button id="btn-help">도움말 <kbd>H</kbd></button>
+</div>
+
+<div id="hud-bottom">
+  <div class="stick"><div class="pad"><div class="dot" id="dot-l"></div></div>스로틀·요 <kbd>W A S D</kbd></div>
+  <div id="log"></div>
+  <div class="stick"><div class="pad"><div class="dot" id="dot-r"></div></div>피치·롤 <kbd>↑ ← ↓ →</kbd></div>
+</div>
+
+<div id="help" class="hidden">
+  <h2>조종 연습 방법</h2>
+  <p>물리는 Gazebo(실제 강체·모터·바람), 비행 제어는 실기체와 같은 PX4 펌웨어입니다. 단계를 차례로 올라가세요.</p>
+  <ol>
+    <li><b>1단계 위치 유지(P)</b>: <b>T</b>로 이륙 → 스틱으로 비행. 손을 떼면 그 자리에 멈춥니다. 조종사 시점(1)에서 드론이 <b>나를 향할 때 좌우가 반대</b>인 감각을 익히세요.</li>
+    <li><b>2단계 고도 유지(O)</b>: 높이만 잡아 줍니다. 손을 떼면 관성으로 미끄러지고 바람에 밀립니다. 바람을 스틱으로 계속 보정하는 연습.</li>
+    <li><b>3단계 자세 안정(U)</b>: 실제 조종기와 같은 <b>스로틀</b>. W/S로 올린 스로틀은 놓아도 그대로입니다(스프링 없음). 고도를 직접 유지해야 합니다.
+      지상에서 시작하려면: 모드 U → <b>시동 걸기</b> → W로 스로틀을 천천히 올려 이륙.</li>
+    <li><b>4단계 곡예 Acro(Y)</b>: 스틱 = 회전 속도. 놓아도 기울어진 채 유지됩니다. FPV 레이싱 조종법이며 게임패드를 권장합니다.</li>
+    <li>끝낼 때: <b>착륙(L)</b> 또는 <b>귀환(R)</b>.</li>
+  </ol>
+  <table>
+    <tr><td><kbd>W</kbd>/<kbd>S</kbd></td><td>스로틀 (상승 / 하강)</td><td><kbd>A</kbd>/<kbd>D</kbd></td><td>요 (왼쪽 / 오른쪽 회전)</td></tr>
+    <tr><td><kbd>↑</kbd>/<kbd>↓</kbd></td><td>피치 (앞 / 뒤)</td><td><kbd>←</kbd>/<kbd>→</kbd></td><td>롤 (왼쪽 / 오른쪽)</td></tr>
+    <tr><td><kbd>Shift</kbd></td><td>정밀 조종 (40 %)</td><td><kbd>1</kbd>~<kbd>4</kbd></td><td>시점</td></tr>
+    <tr><td><kbd>G</kbd></td><td>짐벌 카메라 ↔ FPV 카메라</td><td><kbd>N</kbd> / <kbd>Q</kbd></td><td>소리 / 그래픽 품질</td></tr>
+  </table>
+  <p><b>연습 과제</b>: ① 이륙장 위 3 m 호버링 30초 ② 이륙장 둘레 사각 비행 ③ 게이트 A(북쪽 15 m) 통과 후 돌아와 착륙 ④ 기수를 내 쪽으로 돌린 채(노즈인) 호버링 ⑤ 같은 과제를 고도 유지 → 자세 안정 모드로.</p>
+  <p><b>게임패드</b>: 꽂고 아무 버튼이나 누르면 전환. 왼쪽 스틱 = 스로틀·요, 오른쪽 = 피치·롤 (Mode 2). Start 이륙, Back 착륙, Y 위치 유지, X 고도 유지, A 자세 안정, B 귀환, LB/RB 시점.</p>
+  <p>바람(풍속/방향)은 <code>sim/world.json</code>에서 바꾸거나 <code>WIND=6 bash scripts/start.sh</code>처럼 시작합니다. 추락하면 <b>시동 끄기</b> 후 <code>bash scripts/run_sim.sh restart</code>.</p>
+  <button id="help-close">닫기</button>
+</div>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

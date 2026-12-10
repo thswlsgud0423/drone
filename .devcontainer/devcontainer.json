@@ -1,0 +1,30 @@
+{
+  // PX4 SITL (SIH) + QGroundControl + MAVSDK, all inside a GitHub Codespace.
+  // Nothing is installed on the PC you browse from.
+  "name": "PX4 SIH drone sim",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // 4-core / 16 GB machine. Free plan: 120 core-hours a month = 30 hours on this machine.
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+
+  "features": {
+    // Linux desktop in the browser (noVNC) for QGroundControl and the 3D viewer.
+    "ghcr.io/devcontainers/features/desktop-lite:1": { "password": "vscode", "webPort": "6080" }
+  },
+  "runArgs": ["--shm-size=1g"],
+  "containerEnv": { "DISPLAY": ":1" },
+
+  "forwardPorts": [6080, 8765],
+  "portsAttributes": {
+    "6080": { "label": "desktop (QGC)", "onAutoForward": "silent" },
+    "8765": { "label": "teleop (keyboard/gamepad)", "onAutoForward": "openBrowser" }
+  },
+
+  "postCreateCommand": "bash scripts/00_check_env.sh || true",
+  // Runs every time the Codespace starts or resumes: brings the simulator + flight deck up by itself.
+  "postStartCommand": "nohup bash scripts/start.sh > /tmp/autostart.log 2>&1 &",
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python", "ms-toolsai.jupyter"] }
+  },
+  "remoteUser": "vscode"
+}
