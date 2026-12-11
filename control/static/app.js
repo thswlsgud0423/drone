@@ -212,10 +212,10 @@ function renderDroneCam(x, y, w, h, t) {
 
 // ---------------------------------------------------------------- sticks: keyboard + gamepad
 const keys = new Set();
-const stick = { x: 0, y: 0, thr: 0, r: 0 };   // r (yaw) is gamepad-only
+const stick = { x: 0, y: 0, thr: 0, r: 0 };
 let source = "keyboard", latchedThr = 0;   // 0..1, used in Stabilized/Acro (real throttle stays where you leave it)
 const CMD_KEYS = { KeyT: "takeoff", KeyP: "position", KeyO: "altitude", KeyU: "stabilized", KeyY: "acro", KeyL: "land", KeyR: "rtl" };
-const STICK_KEYS = new Set(["KeyW", "KeyS", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight"]);
+const STICK_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight"]);
 const sound = new MotorSound();
 
 addEventListener("keydown", (e) => {
@@ -243,7 +243,7 @@ function approach(cur, target, dt) {
 function keyboardSticks(dt) {
   const k = (c) => (keys.has(c) ? 1 : 0);
   const s = keys.has("ShiftLeft") || keys.has("ShiftRight") ? PRECISION : 1;
-  const want = { x: (k("ArrowUp") - k("ArrowDown")) * s, y: (k("ArrowRight") - k("ArrowLeft")) * s };
+  const want = { r: (k("KeyD") - k("KeyA")) * s, x: (k("ArrowUp") - k("ArrowDown")) * s, y: (k("ArrowRight") - k("ArrowLeft")) * s };
   for (const a of Object.keys(want)) stick[a] = approach(stick[a], want[a], dt);
   if (manualThrottle()) {
     latchedThr = THREE.MathUtils.clamp(latchedThr + (k("KeyW") * 0.45 - k("KeyS") * 0.6) * s * dt, 0, 1);
