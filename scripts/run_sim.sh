@@ -57,6 +57,13 @@ start() {
   # Stick descent: PX4's 1.5 m/s default feels sluggish next to the 3 m/s climb; 2.5 m/s is
   # still slow enough to stay out of the vortex ring state on a real quad.
   px4_cmd "param set MPC_Z_VEL_MAX_DN 2.5"
+  # Sportier, closer to a real 5" quad: PX4 defaults (3 m/s^2, 150 deg/s yaw) feel like a camera drone.
+  px4_cmd "param set MPC_ACC_HOR 8"
+  px4_cmd "param set MPC_ACC_HOR_MAX 10"
+  px4_cmd "param set MPC_JERK_MAX 20"
+  px4_cmd "param set MPC_MAN_TILT_MAX 45"
+  px4_cmd "param set MPC_MAN_Y_MAX 220"
+  px4_cmd "param set MPC_MAN_Y_TAU 0.03"
   ok "PX4 started  (console: bash scripts/run_sim.sh attach, log: $LOG)"
 }
 

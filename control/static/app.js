@@ -10,7 +10,7 @@ import { createDrone, BASE_HEIGHT } from "./drone3d.js";
 import { MotorSound } from "./audio.js";
 
 // ---------------------------------------------------------------- settings
-const RISE = 2.5, RETURN = 5.0, PRECISION = 0.4, DEADZONE = 0.08, SEND_HZ = 30;
+const RISE = 6.0, RETURN = 10.0, PRECISION = 0.4, DEADZONE = 0.08, SEND_HZ = 30;
 const INTERP_DELAY = 100;                          // ms; draw slightly in the past so motion is smooth
 const PILOT_POS = new THREE.Vector3(0, 1.7, 9);    // pilot standing 9 m south of the pad, eye height
 const HOVER_RPM = 7200, IDLE_RPM = 2600;           // Gazebo x500 motor model: ~757 rad/s at hover
